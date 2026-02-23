@@ -1,22 +1,34 @@
-name: Testing  github workflows
+name: Demonstration CI
 
-on: push 
+on: push
 
-jobs: 
-  integration-continue:
-  name: Démonstration CI 
-  runs-on: ubuntu-latest
+jobs : 
+  init: 
+    name : Demonstration CI
+    runs-on : ubuntu-latest
 
-  env:
-    STEP1: "Le code vient d'etre pousse sur GITHUB"
-  steps:
-    -name: Etape 1 -Intialisation
-    run: 
-      echo "Demarrage du pipeline d'integration continue"
-      echo "STEP1 = $STEP1"
-      echo "Etape 1 - Intialisation "
-    
-    -name: Etape 2 -Récuperation du code 
-    run:
-      echo "Récupération du code source"
-      echo "STEP2= ${{ vars.STEP2}}"
+    env:
+      STEP1: "Le code vient d'etre pousse sur github"
+      
+    steps : 
+      - name: Etape 1 - Initialisation
+        run : |
+          echo "Demarrage du pipeline d'integration continue"
+          echo "STEP= $STEP1"
+      - name: Etape 2 - Recuperation du code
+        run : |
+          echo "Recuperation du code source"
+          echo "STEP2= ${{ vars.VAR2 }}"
+      - name: Etape 3 - Build
+        run : |
+          echo "Phase de build"
+          echo "${{ secret.MY_SECRET}}"
+      - name: Etape 4 - Test
+        run : |
+          echo ""
+      - name: Etape 5 - Packaging
+        run : |
+          echo ""
+      - name: Etape 6 - Fin du pipeline
+        run : |
+          echo ""
